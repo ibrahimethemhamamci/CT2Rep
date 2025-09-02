@@ -1,0 +1,99 @@
+[tool.poetry]
+name = "ct2rep"
+version = "0.1.0"
+description = "Automated Radiology Report Generation for 3D Medical Imaging"
+authors = ["CT2Rep Team"]
+readme = "README.md"
+packages = [{include = "CT2Rep"}, {include = "CT2RepLong"}, {include = "ctvit"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+accelerate = "*"
+beartype = "*"
+einops = ">=0.6"
+ema-pytorch = ">=0.2.2"
+opencv-python = "*"
+pillow = "*"
+numpy = "*"
+sentencepiece = "*"
+torch = "2.0.1"
+torchtyping = "*"
+torchvision = "*"
+transformers = "4.30.1"
+tqdm = "*"
+vector-quantize-pytorch = "1.1.2"
+nibabel = "*"
+openpyxl = "*"
+pycocoevalcap = "*"
+pandas = "*"
+click = "*"
+appdirs = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=CT2Rep",
+    "--cov=CT2RepLong", 
+    "--cov=ctvit",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow running tests"
+]
+
+[tool.coverage.run]
+source = ["CT2Rep", "CT2RepLong", "ctvit"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "setup.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
